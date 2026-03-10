@@ -1,4 +1,4 @@
-import { TodoForm, TodoList } from "./components";
+import { TodoForm, TodoList } from "./components/to-do";
 import { TodoProvider } from "./context/TodoContext";
 
 function App() {

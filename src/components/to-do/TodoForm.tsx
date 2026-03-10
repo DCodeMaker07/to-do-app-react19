@@ -1,7 +1,7 @@
 import React, { useActionState } from 'react'
 import { useTodos, type Todo } from '@/context/TodoContext';
 import { supabase } from '@/lib/supabase';
-import { Spinner } from './Spinner';
+import { Spinner } from '../common/Spinner';
 
 type FormState = {
   error: string | null
