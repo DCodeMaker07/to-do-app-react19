@@ -1,6 +1,6 @@
-import React, { useActionState } from 'react'
-import { useTodos, type Todo } from '@/context/TodoContext';
+import { useActionState } from 'react'
 import { supabase } from '@/lib/supabase';
+import { useAuth, useTodos, type Todo } from '@/context';
 import { Spinner } from '../common/Spinner';
 
 type FormState = {
@@ -10,6 +10,7 @@ type FormState = {
 export const TodoForm = () => {
 
   const { setTodos } = useTodos();
+  const { user } = useAuth();
 
   const [state, formAction, isPending] = useActionState(
     async (_prevState: FormState, formData: FormData): Promise<FormState> => {
@@ -21,7 +22,7 @@ export const TodoForm = () => {
 
       const { data, error } = await supabase
         .from('todos')
-        .insert({ text: text.trim(), completed: false })
+        .insert({ text: text.trim(), completed: false, user_id: user?.id })
         .select()
         .single();
 
