@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabase';
 export type Todo = {
     id: string;
     text: string;
-    completed: string;
+    completed: boolean;
     created_at: string;
 }
 
