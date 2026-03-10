@@ -35,7 +35,7 @@ export const TodoItem = ({ todo, onToggle, onDelete, ref }: TodoItemProps) => {
 
       <button
         onClick={() => onDelete(todo.id)}
-        className="text-gray-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition text-lg leading-none"
+        className="text-gray-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition text-lg leading-none cursor-pointer"
       >
         x
       </button>
